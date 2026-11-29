@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/logo-v2.webp" alt="AI Finance Tracker logo" width="92">
+  <img src="frontend/public/logo-readme.png" alt="AI Finance Tracker logo" width="92">
 </p>
 
 <h1 align="center">AI Finance Tracker</h1>
