@@ -18,7 +18,7 @@
   React 18 · TypeScript · Vite · Django REST Framework · PostgreSQL/SQLite
 </p>
 
-## Product preview
+## Marketing site preview
 
 These are public marketing-page screenshots from the app. No private account data is included.
 
@@ -27,6 +27,43 @@ These are public marketing-page screenshots from the app. No private account dat
   <img src="frontend/public/uptodown-screenshots/pricing.png" alt="AI Finance Tracker pricing page" width="250">
   <img src="frontend/public/uptodown-screenshots/about.png" alt="AI Finance Tracker about page" width="250">
 </p>
+
+## Finance app screenshots
+
+The following captures show the actual dashboard and feature screens. Profile details have been redacted; the displayed finance views contain no saved transaction data.
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="frontend/public/screenshots/dashboard-overview.png"><img src="frontend/public/screenshots/dashboard-overview.png" alt="AI Finance Tracker dashboard overview" width="480"></a><br>
+      <strong>Dashboard overview</strong>
+    </td>
+    <td align="center">
+      <a href="frontend/public/screenshots/budget-planning.png"><img src="frontend/public/screenshots/budget-planning.png" alt="Budget planning and alerts" width="480"></a><br>
+      <strong>Budget planning</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="frontend/public/screenshots/ai-insights.png"><img src="frontend/public/screenshots/ai-insights.png" alt="AI financial insights" width="480"></a><br>
+      <strong>AI insights</strong>
+    </td>
+    <td align="center">
+      <a href="frontend/public/screenshots/voice-finance.png"><img src="frontend/public/screenshots/voice-finance.png" alt="Voice finance entry screen" width="480"></a><br>
+      <strong>Voice finance</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="frontend/public/screenshots/receipt-scanner.png"><img src="frontend/public/screenshots/receipt-scanner.png" alt="AI receipt scanner" width="480"></a><br>
+      <strong>Receipt scanner</strong>
+    </td>
+    <td align="center">
+      <a href="frontend/public/hero-dashboard.svg"><img src="frontend/public/hero-dashboard.svg" alt="Privacy-safe sample dashboard illustration" width="480"></a><br>
+      <strong>Sample dashboard illustration</strong>
+    </td>
+  </tr>
+</table>
 
 ## Overview
 
