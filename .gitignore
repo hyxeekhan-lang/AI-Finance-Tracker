@@ -1,0 +1,43 @@
+# Environment files (keep sanitized templates)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+build/
+coverage/
+.vercel/
+**/.vercel/
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+
+# Local databases and runtime files
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+
+# Local API debugging artifacts may contain temporary test credentials or tokens
+backend/temp_api*.py
+backend/temp_test_api.py
+backend/temp_token_test.py
+frontend/src/pages/debug_bytes.py
+
+# Native/mobile build output
+**/.gradle/
+**/android/**/build/
+**/ios/App/Pods/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

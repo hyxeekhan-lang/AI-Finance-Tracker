@@ -1,0 +1,208 @@
+/**
+ * CSS-only animations for LandingPage
+ * Replaces framer-motion for massive bundle savings (~103KB)
+ * All animations run on compositor thread (transform/opacity only)
+ */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUpSlow {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slideUpSlow {
+  from { transform: translateY(60px) rotateX(14deg) scale(0.94); }
+  to { transform: translateY(0) rotateX(0) scale(1); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85) translateY(-10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-15px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(15px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes growHeight {
+  from { height: 0; }
+  to { height: var(--target-height, 100%); }
+}
+
+@keyframes growWidth {
+  from { width: 0; }
+  to { width: var(--target-width, 100%); }
+}
+
+@keyframes blobFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+@keyframes blobFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-25px, 25px) scale(1.03); }
+  66% { transform: translate(20px, -15px) scale(0.97); }
+}
+
+@keyframes blobFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, 30px) scale(1.04); }
+  66% { transform: translate(-15px, -25px) scale(0.96); }
+}
+
+@keyframes blobFloat4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-30px, -20px) scale(1.02); }
+  66% { transform: translate(25px, 15px) scale(0.98); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes shineSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes floatParticle {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+}
+
+@keyframes arrowBounce {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@keyframes blob1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  33% { transform: translate(40px, -40px) scale(1.08); opacity: 0.7; }
+  66% { transform: translate(-30px, 30px) scale(0.92); opacity: 0.5; }
+}
+
+@keyframes blob2 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  33% { transform: translate(-35px, 35px) scale(1.05); opacity: 0.6; }
+  66% { transform: translate(25px, -20px) scale(0.95); opacity: 0.5; }
+}
+
+@keyframes blob3 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  33% { transform: translate(30px, 40px) scale(1.06); opacity: 0.5; }
+  66% { transform: translate(-20px, -35px) scale(0.94); opacity: 0.4; }
+}
+
+@keyframes blob4 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  33% { transform: translate(-40px, -30px) scale(1.04); opacity: 0.5; }
+  66% { transform: translate(30px, 20px) scale(0.96); opacity: 0.4; }
+}
+
+/* Utility classes */
+.animate-fade-in-up { animation: fadeInUp 0.55s ease-out forwards; }
+.animate-fade-in-up-slow { animation: fadeInUpSlow 0.7s ease-out forwards; }
+.animate-slide-up { animation: slideUp 0.55s ease-out forwards; }
+.animate-slide-up-slow { animation: slideUpSlow 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-scale-in { animation: scaleIn 0.5s ease-out forwards; }
+.animate-slide-in-left { animation: slideInLeft 0.5s ease-out forwards; }
+.animate-slide-in-right { animation: slideInRight 0.5s ease-out forwards; }
+.animate-grow-height { animation: growHeight 0.5s ease-out forwards; }
+.animate-grow-width { animation: growWidth 0.7s ease-out forwards; }
+.animate-blob-1 { animation: blobFloat1 20s ease-in-out infinite; }
+.animate-blob-2 { animation: blobFloat2 22s ease-in-out infinite; }
+.animate-blob-3 { animation: blobFloat3 18s ease-in-out infinite; }
+.animate-blob-4 { animation: blobFloat4 24s ease-in-out infinite; }
+.animate-blob1 { animation: blob1 20s ease-in-out infinite; }
+.animate-blob2 { animation: blob2 22s ease-in-out infinite; }
+.animate-blob3 { animation: blob3 18s ease-in-out infinite; }
+.animate-blob4 { animation: blob4 24s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulseGlow 4s ease-in-out infinite; }
+.animate-scan-line { animation: scanLine 3s linear infinite; }
+.animate-shine-sweep { animation: shineSweep 3s ease-in-out infinite; }
+.animate-float-particle { animation: floatParticle 6s ease-in-out infinite; }
+.animate-arrow-bounce { animation: arrowBounce 1.5s ease-in-out infinite; }
+
+/* Delay utilities */
+.delay-0 { animation-delay: 0ms; }
+.delay-50 { animation-delay: 50ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-220 { animation-delay: 220ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-320 { animation-delay: 320ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-750 { animation-delay: 750ms; }
+.delay-800 { animation-delay: 800ms; }
+.delay-900 { animation-delay: 900ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* Stagger delays for lists */
+.stagger-1 > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-1 > *:nth-child(2) { animation-delay: 80ms; }
+.stagger-1 > *:nth-child(3) { animation-delay: 160ms; }
+.stagger-1 > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-1 > *:nth-child(5) { animation-delay: 320ms; }
+.stagger-1 > *:nth-child(6) { animation-delay: 400ms; }
+.stagger-1 > *:nth-child(7) { animation-delay: 480ms; }
+.stagger-1 > *:nth-child(8) { animation-delay: 560ms; }
+.stagger-1 > *:nth-child(9) { animation-delay: 640ms; }
+.stagger-1 > *:nth-child(10) { animation-delay: 720ms; }
+.stagger-1 > *:nth-child(11) { animation-delay: 800ms; }
+.stagger-1 > *:nth-child(12) { animation-delay: 880ms; }
+
+/* Hover/tap effects (CSS-only) */
+.hover-scale-102:hover { transform: scale(1.02); }
+.hover-scale-104:hover { transform: scale(1.04); }
+.hover-lift:hover { transform: translateY(-1px); }
+.hover-lift-2:hover { transform: translateY(-2px); }
+.active-scale-96:active { transform: scale(0.96); }
+.active-scale-97:active { transform: scale(0.97); }
+.tap-scale-97:active { transform: scale(0.97); }
+
+/* Tilt3D hover effect */
+.perspective-1600 { perspective: 1600px; }
+.transform-style-3d { transform-style: preserve-3d; }
+.will-change-transform { will-change: transform; }
+
+.perspective-1600:hover .tilt3d-inner {
+  transform: perspective(1600px) rotateX(2deg) rotateY(-2deg) scale3d(1.015, 1.015, 1.015);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

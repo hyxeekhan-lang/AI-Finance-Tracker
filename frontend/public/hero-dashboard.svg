@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="563" viewBox="0 0 1000 563" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1000" y2="563" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="1" stop-color="#111A2D"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#4ADE80"/>
+      <stop offset="1" stop-color="#16A34A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="563" rx="24" fill="url(#background)"/>
+  <rect x="28" y="28" width="944" height="507" rx="20" fill="#0B1524" stroke="#243449"/>
+  <rect x="28" y="28" width="944" height="64" rx="20" fill="#101D30"/>
+  <path d="M28 72h944v20H28z" fill="#101D30"/>
+  <rect x="52" y="46" width="32" height="32" rx="9" fill="#102A28" stroke="#176D46"/>
+  <path d="m60 66 7-8 6 5 8-11" stroke="url(#green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="68" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="18" font-weight="700">AI Finance Tracker</text>
+  <text x="850" y="67" fill="#A3B2C7" font-family="Arial,sans-serif" font-size="13">SAMPLE DASHBOARD</text>
+  <text x="56" y="131" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="24" font-weight="700">Your finances at a glance</text>
+  <text x="56" y="155" fill="#94A3B8" font-family="Arial,sans-serif" font-size="13">A fictional preview using sample values</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="56" y="178" width="210" height="92" rx="14" fill="#111E33" stroke="#263751"/>
+    <text x="76" y="207" fill="#94A3B8" font-size="12">AVAILABLE BALANCE</text>
+    <text x="76" y="242" fill="#F8FAFC" font-size="24" font-weight="700">PKR 250,000</text>
+    <rect x="284" y="178" width="210" height="92" rx="14" fill="#111E33" stroke="#263751"/>
+    <text x="304" y="207" fill="#94A3B8" font-size="12">MONTHLY INCOME</text>
+    <text x="304" y="242" fill="#4ADE80" font-size="24" font-weight="700">PKR 85,000</text>
+    <rect x="512" y="178" width="210" height="92" rx="14" fill="#111E33" stroke="#263751"/>
+    <text x="532" y="207" fill="#94A3B8" font-size="12">MONTHLY EXPENSES</text>
+    <text x="532" y="242" fill="#FB7185" font-size="24" font-weight="700">PKR 42,500</text>
+    <rect x="740" y="178" width="204" height="92" rx="14" fill="#111E33" stroke="#263751"/>
+    <text x="760" y="207" fill="#94A3B8" font-size="12">SAVINGS THIS MONTH</text>
+    <text x="760" y="242" fill="#A78BFA" font-size="24" font-weight="700">PKR 20,000</text>
+    <rect x="56" y="292" width="888" height="208" rx="14" fill="#0D192B" stroke="#263751"/>
+    <text x="80" y="326" fill="#F8FAFC" font-size="15" font-weight="700">Monthly cash flow</text>
+    <text x="80" y="348" fill="#94A3B8" font-size="12">Income and spending overview</text>
+  </g>
+  <path d="M80 458h840M80 418h840M80 378h840" stroke="#25354A" stroke-dasharray="4 7"/>
+  <path d="M120 435c58-18 77-8 122-30 47-24 65-10 110-26 48-18 74 9 119-5 50-16 74-8 120-28 41-18 74 3 119-11 45-14 68-7 116-28" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"/>
+  <path d="M120 448c58-5 77-17 122-12 47 5 65-12 110-15 48-4 74-1 119-10 50-10 74 0 120-11 41-10 74-6 119-12 45-7 68-2 116-9" stroke="#818CF8" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#4ADE80">
+    <circle cx="120" cy="435" r="4"/><circle cx="242" cy="405" r="4"/><circle cx="352" cy="379" r="4"/>
+    <circle cx="471" cy="374" r="4"/><circle cx="590" cy="358" r="4"/><circle cx="709" cy="330" r="4"/>
+    <circle cx="828" cy="319" r="4"/>
+  </g>
+  <text x="80" y="484" fill="#64748B" font-family="Arial,sans-serif" font-size="11">Jan</text>
+  <text x="266" y="484" fill="#64748B" font-family="Arial,sans-serif" font-size="11">Feb</text>
+  <text x="452" y="484" fill="#64748B" font-family="Arial,sans-serif" font-size="11">Mar</text>
+  <text x="638" y="484" fill="#64748B" font-family="Arial,sans-serif" font-size="11">Apr</text>
+  <text x="824" y="484" fill="#64748B" font-family="Arial,sans-serif" font-size="11">May</text>
+</svg>

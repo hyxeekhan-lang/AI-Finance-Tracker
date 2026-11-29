@@ -1,0 +1,447 @@
+openapi: 3.0.3
+info:
+  title: AI Finance Tracker API
+  description: |
+    REST API for AI Finance Tracker — a personal finance app for Pakistan.
+    Features: JWT auth, transactions, budgets, savings, AI insights,
+    Zakat & currency tools, committee (BC) ledger, loans, WhatsApp, reports.
+
+    Auth: JWT (SimpleJWT). Send `Authorization: Bearer <access_token>` on protected routes.
+    Access token ~5 min, refresh token ~1 day.
+  version: 1.0.0
+  contact:
+    name: AI Finance Tracker
+    url: https://aifinancepk.site
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+  - url: https://your-domain.vercel.app/api
+    description: Production (set after deploy)
+
+tags:
+  - name: Health
+  - name: Auth
+  - name: Tools - Zakat
+  - name: Tools - Currency
+  - name: Tools - Usage
+
+paths:
+  /health/:
+    get:
+      tags: [Health]
+      summary: Health check (public)
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  timestamp: { type: string, format: date-time }
+                  service: { type: string }
+
+  /auth/register/:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, password2]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, writeOnly: true }
+                password2: { type: string, writeOnly: true }
+                first_name: { type: string }
+                last_name: { type: string }
+                phone: { type: string }
+                currency: { type: string, example: PKR }
+                referral_code: { type: string }
+      responses:
+        '201': { description: User created }
+        '400': { description: Validation error }
+
+  /auth/login/:
+    post:
+      tags: [Auth]
+      summary: Login — returns JWT pair
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200':
+          description: Tokens issued
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access: { type: string, description: JWT access token }
+                  refresh: { type: string, description: JWT refresh token }
+                  user: { type: object }
+        '401': { description: Invalid credentials }
+
+  /auth/token/refresh/:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh]
+              properties:
+                refresh: { type: string }
+      responses:
+        '200':
+          description: New access token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access: { type: string }
+        '401': { description: Invalid/expired refresh token }
+
+  /auth/logout/:
+    post:
+      tags: [Auth]
+      summary: Logout — blacklist refresh token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh]
+              properties:
+                refresh: { type: string }
+      responses:
+        '205': { description: Logged out }
+        '401': { description: Unauthorized }
+
+  /auth/profile/:
+    get:
+      tags: [Auth]
+      summary: Get current user profile
+      responses:
+        '200':
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+    patch:
+      tags: [Auth]
+      summary: Update profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                first_name: { type: string }
+                last_name: { type: string }
+                phone: { type: string }
+                currency: { type: string }
+                avatar: { type: string }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  /auth/change-password/:
+    post:
+      tags: [Auth]
+      summary: Change password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [old_password, new_password, new_password2]
+              properties:
+                old_password: { type: string }
+                new_password: { type: string }
+                new_password2: { type: string }
+      responses:
+        '200': { description: Password changed }
+        '400': { description: Validation error }
+
+  # ===================== TOOLS - ZAKAT =====================
+  /tools/zakat/:
+    get:
+      tags: [Tools - Zakat]
+      summary: List zakat calculations (newest first)
+      responses:
+        '200':
+          description: List of saved calculations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ZakatCalculation'
+    post:
+      tags: [Tools - Zakat]
+      summary: Save a zakat calculation (auto-computes zakat)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cash: { type: number, example: 100000 }
+                bank_balance: { type: number, example: 50000 }
+                gold_value: { type: number, example: 200000 }
+                silver_value: { type: number, example: 0 }
+                investments: { type: number, example: 0 }
+                business_assets: { type: number, example: 0 }
+                liabilities: { type: number, example: 0 }
+                silver_rate: { type: number, example: 3200 }
+      responses:
+        '201':
+          description: Saved calculation (with computed fields)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZakatCalculation'
+        '400': { description: Validation error }
+        '401': { description: Unauthorized }
+
+  /tools/zakat/latest/:
+    get:
+      tags: [Tools - Zakat]
+      summary: Get the latest saved calculation
+      responses:
+        '200':
+          description: Latest calculation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZakatCalculation'
+        '404': { description: No calculations yet }
+
+  /tools/zakat/calculate/:
+    post:
+      tags: [Tools - Zakat]
+      summary: Calculate zakat on the fly (does NOT save)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cash: { type: number }
+                bank: { type: number }
+                gold: { type: number }
+                silver: { type: number }
+                investments: { type: number }
+                business: { type: number }
+                liabilities: { type: number }
+                silver_rate: { type: number, example: 3200 }
+      responses:
+        '200':
+          description: Computed breakdown
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_assets: { type: number }
+                  net_wealth: { type: number }
+                  nisab_threshold: { type: number }
+                  is_eligible: { type: boolean }
+                  zakat_due: { type: number }
+                  silver_rate_used: { type: number }
+        '401': { description: Unauthorized }
+
+  # ===================== TOOLS - CURRENCY =====================
+  /tools/currency-preference/:
+    get:
+      tags: [Tools - Currency]
+      summary: Get saved currency preferences
+      responses:
+        '200':
+          description: Preference object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrencyPreference'
+    put:
+      tags: [Tools - Currency]
+      summary: Save/update currency preferences
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [base_currency, target_currency]
+              properties:
+                base_currency: { type: string, example: USD, description: 3-letter ISO 4217 }
+                target_currency: { type: string, example: PKR }
+                favorite_currencies:
+                  type: array
+                  items: { type: string }
+                  example: [USD, EUR, SAR, AED]
+      responses:
+        '200':
+          description: Saved preference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrencyPreference'
+    patch:
+      tags: [Tools - Currency]
+      summary: Partially update preferences
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                base_currency: { type: string }
+                target_currency: { type: string }
+                favorite_currencies:
+                  type: array
+                  items: { type: string }
+      responses:
+        '200':
+          description: Updated preference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrencyPreference'
+
+  /tools/currency/rates/:
+    get:
+      tags: [Tools - Currency]
+      summary: Live exchange rates vs USD (public, no auth)
+      security: []
+      responses:
+        '200':
+          description: Rates object
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  base: { type: string, example: USD }
+                  rates:
+                    type: object
+                    additionalProperties: { type: number }
+                    example:
+                      PKR: 277.76
+                      EUR: 0.856
+                      GBP: 0.733
+                  updated: { type: integer, description: Unix timestamp }
+                  cached: { type: boolean, description: true if fallback rates used }
+
+  # ===================== TOOLS - USAGE =====================
+  /tools/tool-usage/:
+    post:
+      tags: [Tools - Usage]
+      summary: Track tool usage for analytics
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tool_name, action]
+              properties:
+                tool_name: { type: string, example: zakat }
+                action: { type: string, example: calculate }
+                metadata: { type: object, additionalProperties: true }
+      responses:
+        '201':
+          description: Recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: recorded }
+        '400': { description: Validation error }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        first_name: { type: string }
+        last_name: { type: string }
+        full_name: { type: string }
+        phone: { type: string }
+        currency: { type: string }
+        is_verified: { type: boolean }
+        is_pro: { type: boolean }
+        created_at: { type: string, format: date-time }
+
+    ZakatCalculation:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        cash: { type: number }
+        bank_balance: { type: number }
+        gold_value: { type: number }
+        silver_value: { type: number }
+        investments: { type: number }
+        business_assets: { type: number }
+        liabilities: { type: number }
+        silver_rate: { type: number }
+        total_assets: { type: number, readOnly: true }
+        net_wealth: { type: number, readOnly: true }
+        nisab_threshold: { type: number, readOnly: true }
+        is_eligible: { type: boolean, readOnly: true }
+        zakat_due: { type: number, readOnly: true }
+        created_at: { type: string, format: date-time, readOnly: true }
+
+    CurrencyPreference:
+      type: object
+      properties:
+        base_currency: { type: string, example: USD }
+        target_currency: { type: string, example: PKR }
+        favorite_currencies:
+          type: array
+          items: { type: string }
+          example: [USD, EUR, SAR, AED]
+        updated_at: { type: string, format: date-time }
+        created_at: { type: string, format: date-time }
+
+security:
+  - bearerAuth: []

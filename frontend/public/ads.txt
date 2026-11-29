@@ -1,0 +1,2 @@
+google.com, ca-pub-5915636041613537, DIRECT, f08c47fec0942fa0
+infolinks.com, 3447450, DIRECT, f08c47fec0942fa0

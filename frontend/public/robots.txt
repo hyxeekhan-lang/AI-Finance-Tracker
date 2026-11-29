@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Sirf app ke andar ke hisse block hain.
+#
+# Auth pages (/login, /register, /forgot-password, /reset-password) yahan
+# jaan bujh kar block NAHI hain — un par noindex meta tag lagta hai, aur
+# noindex tabhi kaam karta hai jab Google page ko crawl kar sake. robots.txt
+# se block karne par Google URL ko bina content dekhe bhi index kar sakta hai.
+Disallow: /dashboard
+Disallow: /admin
+
+Sitemap: https://aifinancepk.site/sitemap.xml
